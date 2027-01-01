@@ -34,7 +34,7 @@
       "headline": "What Claude Code, Codex and Cursor leave on your Mac",
       "description": "Where Claude Code, Codex, Cursor and other coding agents keep transcripts, worktrees, old versions and caches on macOS, what is safe to remove, and what to keep.",
       "datePublished": "2026-10-23",
-      "dateModified": "2026-10-23",
+      "dateModified": "2027-01-01",
       "mainEntityOfPage": "https://elfclean.app/ai-coding-agents-disk-space",
       "image": "https://elfclean.app/assets/og-card.png",
       "author": {
@@ -133,12 +133,7 @@
       </ul>
 
       <h2>Git worktrees agents leave behind</h2>
-      <p>Agents that work on several tasks at once make a Git worktree for each: a full extra checkout of your repository on its own branch. They're easy to forget, and each one is the size of your project.</p>
-<pre><code>cd ~/dev/my-project
-git worktree list          # every worktree of this repository
-git worktree remove ../my-project-feature   # remove one you've merged
-git worktree prune         # forget worktrees whose folders are already gone</code></pre>
-      <p>Before removing a worktree, check it the way you'd check any copy of your code: <code>git status</code> for uncommitted changes, and whether its branch is merged or pushed. Anything uncommitted in a worktree exists nowhere else. Committed work stays in the main repository.</p>
+      <p>A coding agent can leave a separate checkout with its own dependencies, build output and local files. <a href="/git-worktree-cleanup-mac">Check which Git worktrees you can remove</a> before clearing anything.</p>
 
       <h2>Aider, Continue and Roo Code</h2>
       <p>Aider keeps caches in <code>~/.aider/caches</code> and a repository map in each project's <code>.aider.tags.cache.v4</code>; both rebuild. Continue keeps a code index in <code>~/.continue/index</code> and a downloaded browser in <code>~/.continue/.utils</code>. Roo Code saves each task's conversation in the editor's extension storage, under <code>User/globalStorage/rooveterinaryinc.roo-cline/tasks</code>; treat those like any other conversation history. ElfClean treats Continue's files as experimental, so only the Advanced level or your own tick takes them.</p>

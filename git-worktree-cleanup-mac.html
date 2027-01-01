@@ -1,0 +1,193 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Which Git worktrees can I remove on my Mac? | ElfClean</title>
+<meta name="description" content="Find old Git worktrees left by coding agents on macOS. Check local changes, ignored files and commits before removing a checkout.">
+<link rel="canonical" href="https://elfclean.app/git-worktree-cleanup-mac">
+<meta name="theme-color" content="#f5f6f3" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#1a1c1c" media="(prefers-color-scheme: dark)">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="ElfClean">
+<meta property="og:url" content="https://elfclean.app/git-worktree-cleanup-mac">
+<meta property="og:title" content="Which Git worktrees can I remove on my Mac?">
+<meta property="og:description" content="Find old Git worktrees left by coding agents on macOS. Check local changes, ignored files and commits before removing a checkout.">
+<meta property="og:image" content="https://elfclean.app/assets/og-card.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://elfclean.app/assets/og-card.png">
+<link rel="icon" href="/assets/favicon-64.png" sizes="64x64">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<!-- The shipped app and the App Store listing still link to enlitened.github.io/elfclean/; send
+     those visits to the same page here (the old root was the support page). -->
+<script>if (location.hostname.endsWith("github.io")) { var p = location.pathname.replace(/^\/elfclean\/?/, "").replace(/\.html$/, ""); location.replace("https://elfclean.app/" + (p === "" || p === "index" ? "support" : p) + location.hash); }</script>
+<link rel="preload" href="/assets/fonts/HankenGrotesk.ttf" as="font" type="font/ttf" crossorigin>
+<link rel="stylesheet" href="/style.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "headline": "Which Git worktrees can I remove on my Mac?",
+      "description": "Find old Git worktrees left by coding agents on macOS. Check local changes, ignored files and commits before removing a checkout.",
+      "datePublished": "2027-01-01",
+      "dateModified": "2027-01-01",
+      "mainEntityOfPage": "https://elfclean.app/git-worktree-cleanup-mac",
+      "image": "https://elfclean.app/assets/og-card.png",
+      "author": {
+        "@type": "Person",
+        "name": "Colin Sergay"
+      },
+      "publisher": {
+        "@type": "Person",
+        "name": "Colin Sergay"
+      },
+      "about": {
+        "@id": "https://elfclean.app/#app"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "ElfClean",
+          "item": "https://elfclean.app/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Guides",
+          "item": "https://elfclean.app/#guides"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Git worktrees",
+          "item": "https://elfclean.app/git-worktree-cleanup-mac"
+        }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-head">
+  <div class="wrap">
+    <a class="brand" href="/"><img src="/assets/apple-touch-icon.png" alt="" width="34" height="34">ElfClean</a>
+    <nav aria-label="Main">
+      <a class="optional" href="/#guides">Guides</a>
+      <a class="optional" href="/support">Support</a>
+      <a class="button small" href="https://apps.apple.com/app/apple-store/id6819001057?pt=129383521&amp;ct=web_worktree_nav&amp;mt=12">Mac App Store</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main" class="article">
+  <div class="narrow">
+      <p class="crumbs"><a href="/">ElfClean</a> / <a href="/#guides">Guides</a></p>
+      <h1>Which Git worktrees can I remove on my Mac?</h1>
+      <p class="standfirst">A coding agent finished a task last month. Its folder still takes up 8 GB. Before you remove it, check what Git knows about the work and what lies outside Git.</p>
+
+      <h2>Find the extra checkouts</h2>
+      <p>Open Terminal in the original project and run <code>git worktree list</code>. The first entry is the main checkout. Each extra line gives you a folder to inspect. Copy the full path of one linked worktree. Leave the main checkout in place.</p>
+      <p>In the example below, replace the path with yours. The quotes matter for folders with spaces.</p>
+<pre><code>tree="$HOME/dev/my-project-feature"
+du -sh "$tree"
+git -C "$tree" status --short --branch --ignored
+git -C "$tree" log -1 --oneline</code></pre>
+      <p><code>du</code> reports a folder size. The space you get back may differ. A checkout can have its own dependencies and build output even though it shares Git history with the main project.</p>
+
+      <h2>Read the clues before you decide</h2>
+      <ul>
+        <li><strong>Changed files or <code>??</code></strong> mean there may be work saved only in this folder. Review those files and save anything you need elsewhere.</li>
+        <li><strong><code>!!</code></strong> marks ignored files. A dependencies folder might be easy to rebuild. A local configuration file or a database might be your only copy.</li>
+        <li><strong>Ahead, detached or no upstream?</strong> Keep the checkout until you know where the commit is saved. Compare the last commit with the work you intended to merge. A clean folder alone tells you nothing about whether that work made it into your project.</li>
+      </ul>
+      <p>Check whether your editor, a running build or an agent still uses the folder. If the only large item is <a href="/delete-node-modules-mac">an old node_modules folder</a>, you may want to keep the checkout.</p>
+
+      <h2>Remove one finished worktree</h2>
+      <p>Once you have verified the merge, backed up anything local and closed the session, run this from the main checkout. Use the same Terminal session so the path is still set.</p>
+<pre><code>git worktree remove "$tree"
+git worktree list</code></pre>
+      <p>If Git refuses, stop and read the reason. Avoid forcing removal. If a folder is already missing, <code>git worktree prune --dry-run --verbose</code> previews the stale records Git would forget. Reconnect any external drives before deciding a checkout is gone.</p>
+
+      <aside class="cta-box">
+        <h2>Check worktrees across your projects</h2>
+        <p>ElfClean groups agent worktrees by repository. It flags work Git reports as uncommitted or unpushed. You can scan for free and review the list before moving anything. Check ignored files yourself.</p>
+        <a class="button" href="https://apps.apple.com/app/apple-store/id6819001057?pt=129383521&amp;ct=web_worktree_review&amp;mt=12">Get ElfClean on the Mac App Store</a>
+      </aside>
+      <h2>More guides</h2>
+      <ul>
+        <li><a href="/delete-node-modules-mac">How to delete old node_modules folders on a Mac safely</a></li>
+        <li><a href="/remove-ollama-hugging-face-models">Where Ollama and Hugging Face store models on a Mac and how to remove them</a></li>
+        <li><a href="/clear-xcode-deriveddata">How to clear Xcode DerivedData, simulators and device support</a></li>
+        <li><a href="/system-data-mac">What System Data is on a Mac and how to make it smaller</a></li>
+        <li><a href="/find-large-files-duplicates-mac">How to find large files and duplicates on a Mac</a></li>
+        <li><a href="/docker-disk-space-mac">How to free up Docker disk space on a Mac</a></li>
+        <li><a href="/clear-developer-caches-mac">Clear pip, uv, Homebrew, Cargo and other caches on a Mac</a></li>
+        <li><a href="/mac-cleaner-for-developers">Mac cleaners for developers compared: CleanMyMac alternatives</a></li>
+      </ul>
+
+  </div>
+</main>
+
+<footer class="site-foot">
+  <div class="wrap">
+    <div>
+      <p><strong>ElfClean</strong> frees up space from AI tools and code on your Mac.</p>
+      <p>© 2027 Colin Sergay. Mac and Xcode are trademarks of Apple Inc. Other product names belong to their owners; ElfClean isn't affiliated with them.</p>
+    </div>
+    <div>
+      <h2>Guides</h2>
+      <ul>
+        <li><a href="/delete-node-modules-mac">node_modules</a></li>
+        <li><a href="/remove-ollama-hugging-face-models">Ollama and Hugging Face</a></li>
+        <li><a href="/ai-coding-agents-disk-space">Coding agents</a></li>
+        <li><a href="/clear-xcode-deriveddata">Xcode</a></li>
+        <li><a href="/system-data-mac">System Data</a></li>
+        <li><a href="/docker-disk-space-mac">Docker disk space</a></li>
+        <li><a href="/clear-developer-caches-mac">Developer caches</a></li>
+        <li><a href="/find-large-files-duplicates-mac">Large files and duplicates</a></li>
+        <li><a href="/mac-cleaner-for-developers">Cleaners compared</a></li>
+      </ul>
+    </div>
+    <div>
+      <h2>ElfClean</h2>
+      <ul>
+        <li><a href="/support">Support</a></li>
+        <li><a href="/privacy">Privacy</a></li>
+        <li><a href="/press">Press kit</a></li>
+        <li><a href="/creators">For creators</a></li>
+        <li><a href="mailto:csergay@gmail.com?subject=ElfClean">Contact</a></li>
+      </ul>
+    </div>
+  </div>
+  <!-- more-apps -->
+  <nav class="more-apps wrap" aria-label="More apps by Colin Sergay">
+    <h2>More apps by Colin Sergay</h2>
+    <ul>
+      <li><a href="https://japa.life/">Japa</a>: a mala, rosary and tasbih counter for iPhone, iPad and Apple Watch</li>
+      <li><a href="https://lampandline.app/">Lamp &amp; Line</a>: the Berean Standard Bible, free and offline, with a Psalm, a reading and a prayer each day</li>
+      <li><a href="https://vialog.club/">Vialog</a>: a private injection tracker for your schedule, records and reminders</li>
+      <li><a href="https://enlitened.github.io/arrival-sky/">Arrival Sky</a>: the stars, the Moon and the planets as they are right now from where you stand</li>
+      <li><a href="https://sipworthy.app/">Sipworthy</a>: a private coffee journal to rate café coffees and dial in your beans at home</li>
+      <li><a href="https://enlitened.github.io/truerate-support/">TrueRate</a>: take-home pay after tax, GST and super for Australian contractors</li>
+      <li><a href="https://enlitened.github.io/nimbus-support/">Dawn</a>: Australian weather explained for your day, on iPhone and Apple Watch</li>
+      <li><a href="https://enlitened.github.io/tally-support/">Tally</a>: sales, downloads, analytics and reviews for your App Store apps at a glance</li>
+      <li><a href="https://enlitened.github.io/dusk-support/">Dusk</a>: dark mode for every website in Safari, in colors that look designed, not inverted</li>
+      <li><a href="https://enlitened.github.io/drawingstories-support/">Drawing Stories</a>: a bedtime story starring the character in your child's drawing</li>
+      <li><a href="https://enlitened.github.io/little-cue-support/">Little Cues</a>: a baby feed, sleep and diaper log for iPhone and Apple Watch</li>
+      <li><a href="https://enlitened.github.io/dose-support/">Medibee</a>: a pill reminder that shows what to take today and keeps a record of what you took</li>
+    </ul>
+  </nav>
+  <!-- /more-apps -->
+</footer>
+</body>
+</html>

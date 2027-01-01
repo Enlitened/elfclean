@@ -6,6 +6,7 @@ ElfClean covers: Claude Code, Codex, Cursor, Devin (formerly Windsurf), VS Code,
 
 ## Pages
 
+- [Which Git worktrees can I remove on my Mac?](https://elfclean.app/git-worktree-cleanup-mac)
 - [Home](https://elfclean.app/): what ElfClean finds and how it treats work in Git
 - [How to delete old node_modules on a Mac](https://elfclean.app/delete-node-modules-mac)
 - [Where Ollama and Hugging Face keep models on a Mac](https://elfclean.app/remove-ollama-hugging-face-models)
