@@ -107,8 +107,8 @@ git -C "$tree" log -1 --oneline</code></pre>
       <h2>Read the clues before you decide</h2>
       <ul>
         <li><strong>Changed files or <code>??</code></strong> mean there may be work saved only in this folder. Review those files and save anything you need elsewhere.</li>
-        <li><strong><code>!!</code></strong> marks ignored files. A dependencies folder might be easy to rebuild. A local configuration file or a database might be your only copy.</li>
-        <li><strong>Ahead, detached or no upstream?</strong> Keep the checkout until you know where the commit is saved. Compare the last commit with the work you intended to merge. A clean folder alone tells you nothing about whether that work made it into your project.</li>
+        <li><strong><code>!!</code></strong> marks ignored files. <strong>Git deletes these with the worktree and gives no warning.</strong> A dependencies folder is easy to rebuild. A <code>.env</code> file or a local database might be your only copy, so copy it out first.</li>
+        <li><strong>Ahead, detached or no upstream?</strong> Keep the checkout until you know where the commit is saved. In a detached checkout, a commit that no branch holds can be lost once the folder is removed. Compare the last commit with the work you intended to merge. A clean folder alone tells you nothing about whether that work made it into your project.</li>
       </ul>
       <p>Check whether your editor, a running build or an agent still uses the folder. If the only large item is <a href="/delete-node-modules-mac">an old node_modules folder</a>, you may want to keep the checkout.</p>
 
@@ -116,11 +116,11 @@ git -C "$tree" log -1 --oneline</code></pre>
       <p>Once you have verified the merge, backed up anything local and closed the session, run this from the main checkout. Use the same Terminal session so the path is still set.</p>
 <pre><code>git worktree remove "$tree"
 git worktree list</code></pre>
-      <p>If Git refuses, stop and read the reason. Avoid forcing removal. If a folder is already missing, <code>git worktree prune --dry-run --verbose</code> previews the stale records Git would forget. Reconnect any external drives before deciding a checkout is gone.</p>
+      <p>Git refuses if it finds changed or untracked files. Stop and look at them before you use <code>--force</code>. It doesn't refuse for ignored files. The branch stays in your repository after the folder is gone. If a folder is already missing, <code>git worktree prune --dry-run --verbose</code> previews the stale records Git would forget. Reconnect any external drives before deciding a checkout is gone.</p>
 
       <aside class="cta-box">
         <h2>Check worktrees across your projects</h2>
-        <p>ElfClean groups agent worktrees by repository. It flags work Git reports as uncommitted or unpushed. You can scan for free and review the list before moving anything. Check ignored files yourself.</p>
+        <p>ElfClean groups agent worktrees by repository. It flags uncommitted and unpushed work. A worktree holding an ignored file such as <code>.env</code> is never ticked for you. You can scan for free and review the list before moving anything.</p>
         <a class="button" href="https://apps.apple.com/app/apple-store/id6819001057?pt=129383521&amp;ct=web_worktree_review&amp;mt=12">Get ElfClean on the Mac App Store</a>
       </aside>
       <h2>More guides</h2>
