@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Where Ollama and Hugging Face store models on a Mac, and how to remove them | ElfClean</title>
-<meta name="description" content="Local AI models take 5 to 40 GB each. Where Ollama and Hugging Face keep them on macOS, how to see what each uses, and how to delete models you no longer need.">
+<meta name="description" content="Find Ollama and Hugging Face models on your Mac. Try a shared file example to see how much space removing a model can free.">
 <link rel="canonical" href="https://elfclean.app/remove-ollama-hugging-face-models">
 <meta name="theme-color" content="#f5f6f3" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#1a1c1c" media="(prefers-color-scheme: dark)">
@@ -12,7 +12,7 @@
 <meta property="og:site_name" content="ElfClean">
 <meta property="og:url" content="https://elfclean.app/remove-ollama-hugging-face-models">
 <meta property="og:title" content="Where Ollama and Hugging Face store models on a Mac, and how to remove them">
-<meta property="og:description" content="Local AI models take 5 to 40 GB each. Where Ollama and Hugging Face keep them on macOS, how to see what each uses, and how to delete models you no longer need.">
+<meta property="og:description" content="Find Ollama and Hugging Face models on your Mac. Try a shared file example to see how much space removing a model can free.">
 <meta property="og:image" content="https://elfclean.app/assets/og-card.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -32,7 +32,7 @@
     {
       "@type": "Article",
       "headline": "Where Ollama and Hugging Face store models on a Mac, and how to remove them",
-      "description": "Local AI models take 5 to 40 GB each. Where Ollama and Hugging Face keep them on macOS, how to see what each uses, and how to delete models you no longer need.",
+      "description": "Find Ollama and Hugging Face models on your Mac. Try a shared file example to see how much space removing a model can free.",
       "datePublished": "2026-10-23",
       "dateModified": "2026-10-23",
       "mainEntityOfPage": "https://elfclean.app/remove-ollama-hugging-face-models",
@@ -93,7 +93,37 @@
   <div class="narrow">
       <p class="crumbs"><a href="/">ElfClean</a> / <a href="/#guides">Guides</a></p>
       <h1>Where Ollama and Hugging Face keep models on a Mac</h1>
-      <p class="standfirst">A single local model is often 5 to 40 GB, and trying a few new ones a month can quietly take a hundred. Here's where each tool stores them on macOS, how to see what's using the space and how to remove the models you're done with.</p>
+      <p class="standfirst">The sizes in your model list can add up to more space than the files use. See how shared files work, then find your models on macOS and remove the ones you no longer need.</p>
+
+      <section id="shared-files">
+        <h2>Why removing an 8 GB model might free only 2 GB</h2>
+        <p>Imagine two versions of a model. One is 8 GB, the other is 10 GB. They share 6 GB of files, so together they use 12 GB on disk. Removing either version leaves those shared files in place.</p>
+        <fieldset class="model-demo" hidden>
+          <legend>Try removing a model in this example</legend>
+          <label><input type="checkbox" id="small-model" checked> Remove the 8 GB version</label>
+          <label><input type="checkbox" id="large-model"> Remove the 10 GB version</label>
+          <output for="small-model large-model" aria-live="polite"></output>
+          <meter min="0" max="12" value="2" aria-label="Space freed out of 12 GB"></meter>
+          <small>This example uses sample numbers. It never reads or changes files on your Mac.</small>
+        </fieldset>
+        <script>
+          const demo = document.querySelector('.model-demo');
+          function showSpace() {
+            const small = document.getElementById('small-model').checked;
+            const large = document.getElementById('large-model').checked;
+            const shared = small && large;
+            const freed = (small ? 2 : 0) + (large ? 4 : 0) + (shared ? 6 : 0);
+            demo.querySelector('meter').value = freed;
+            demo.querySelector('output').textContent = freed + ' GB freed · ' +
+              (shared ? 'Includes the 6 GB of shared files' : '6 GB of shared files kept');
+          }
+          demo.addEventListener('change', showSpace);
+          window.addEventListener('pageshow', showSpace);
+          showSpace();
+          demo.hidden = false;
+        </script>
+        <p><a href="https://apps.apple.com/app/apple-store/id6819001057?pt=129383521&amp;ct=web_model_example&amp;mt=12">Get ElfClean for Mac</a> to see which files your models share. Scanning is free. You review each item before anything moves.</p>
+      </section>
 
       <h2>Ollama</h2>
       <p>Ollama keeps every model you've pulled in <code>~/.ollama/models</code>, unless you've set <code>OLLAMA_MODELS</code> to put them somewhere else. Inside are two folders: <code>manifests</code>, which names each model and tag, and <code>blobs</code>, which holds the actual weights.</p>
