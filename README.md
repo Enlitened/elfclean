@@ -9,15 +9,15 @@ space from AI tools and code. Served by Vercel at <https://elfclean.app/> from `
 - Privacy policy: <https://elfclean.app/privacy>
 - Press kit and creators: `/press` (images in `assets/press/`), `/creators`
 - Guides: `delete-node-modules-mac`, `remove-ollama-hugging-face-models`,
-  `ai-coding-agents-disk-space`, `clear-xcode-deriveddata`, `system-data-mac`,
-  `find-large-files-duplicates-mac`, `docker-disk-space-mac`, `clear-developer-caches-mac`,
+  `ai-coding-agents-disk-space`, `git-worktree-cleanup-mac`, `clear-xcode-deriveddata`,
+  `system-data-mac`, `find-large-files-duplicates-mac`, `docker-disk-space-mac`, `clear-developer-caches-mac`,
   `mac-cleaner-for-developers` (competitor facts read from vendor pages on 2026-10-23;
   recheck before quoting them elsewhere)
 
-GitHub Pages still publishes `main` at `enlitened.github.io/elfclean/`, which the shipped app
-(Settings › Help and Privacy) and the App Store listing link to. A script in each page's head
-forwards those visits to the same page on elfclean.app (the old root was the support page),
-and every page's canonical link names elfclean.app.
+GitHub Pages still publishes `main` at `enlitened.github.io/elfclean/`, which versions of the app
+before 1.1.1 link to (Settings › Help and Privacy). A script in each page's head forwards those
+visits to the same page on elfclean.app (the old root was the support page) and every page's
+canonical link names elfclean.app. Keep both. `landing.html` only redirects to the home page.
 
 Plain static HTML, no build step. The colours and fonts are the app's "Lantern" look (`Styles.swift`'s
 Palette, Hanken Grotesk under the OFL in `assets/fonts/`, New York for headlines and the wordmark).
